@@ -47,11 +47,14 @@ You do not need to know HTML, CSS, JSON, or design systems to use the basic work
 
 ### Install
 
-Run this command from the repository folder:
+From the repository folder, install dependencies first, then configure your MCP client(s):
 
 ```bash
+npm install
 node install.mjs
 ```
+
+`npm install` is required before `install.mjs` (the installer loads the MCP registry, which needs packages such as `ajv`). Skipping it fails with `ERR_MODULE_NOT_FOUND`.
 
 With **no flags it configures every detected client** (`--all` is equivalent). To install for specific clients only:
 
@@ -386,6 +389,10 @@ List the available brand kits and show me which one has a logo image.
 ```
 
 ## Troubleshooting
+
+### `install.mjs` fails with `Cannot find package 'ajv'`
+
+Run `npm install` in the repository folder first, then retry `node install.mjs` (or `node install.mjs --cursor`, etc.).
 
 ### The tools do not appear in my AI client
 

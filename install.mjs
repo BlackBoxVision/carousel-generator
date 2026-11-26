@@ -117,7 +117,14 @@ if (want("codex")) {
   }
 }
 
-console.log("");
-console.log(
-  "Verificación: `claude mcp list` o `codex mcp list` deben mostrar carousel (la lista de opencode se ve en el picker de MCP de la UI).",
-);
+const tips = [];
+if (want("claude-code")) tips.push("`claude mcp list` debe mostrar carousel");
+if (want("codex")) tips.push("`codex mcp list` debe mostrar carousel");
+if (want("opencode")) tips.push("opencode: carousel en el picker de MCP de la UI");
+if (want("cursor")) tips.push("Cursor: Settings → MCP debe mostrar carousel (o revisá ~/.cursor/mcp.json)");
+if (want("claude-desktop")) tips.push("Claude Desktop (Cowork): Tools debe listar carousel");
+if (tips.length) {
+  console.log("");
+  console.log("Verificación:");
+  for (const t of tips) console.log(`  - ${t}`);
+}
